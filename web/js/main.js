@@ -116,7 +116,12 @@
   let padAxis = '0,0';
 
   function pollGamepads(app) {
-    const pad = [...(root.navigator.getGamepads?.() || [])].find(Boolean);
+    let pad;
+    try {
+      pad = [...(root.navigator.getGamepads?.() || [])].find(Boolean);
+    } catch (_) {
+      return; // Some embedding frames forbid the Gamepad API.
+    }
     if (!pad) return;
     BUTTONS.forEach((k, i) => {
       const down = !!pad.buttons[i]?.pressed;
